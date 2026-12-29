@@ -390,7 +390,7 @@ export const FieldInspectionView: React.FC<FieldInspectionViewProps> = ({
         year: targetYear,
         status: isPassed ? 'pending_payment' : 'pending_field_visit',
         inspectionDate: today,
-        feeAmount: targetEst.feeAmount || 100,
+        feeAmount: targetEst.feeAmount ?? 100,
         documents: [slipDoc]
       };
       archives.push(newDossier);

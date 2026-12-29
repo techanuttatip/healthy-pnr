@@ -783,7 +783,7 @@ export const SimpleEstablishmentDirectory: React.FC<SimpleEstablishmentDirectory
                   foodTypeDetail: editingEst.foodTypeDetail || (editingEst.foodPlaceType === 'storage' ? 'อาหารแห้ง อาหารสำเร็จรูป และเครื่องดื่ม' : 'อาหารปรุงสำเร็จ และเครื่องดื่ม'),
                   distributionMethod: editingEst.distributionMethod || 'จำหน่ายปลีกหน้าร้าน (ซื้อกลับบ้าน)',
                   operatingHours: editingEst.operatingHours || '07:00 - 19:00 น.',
-                  feeAmount: editingEst.feeAmount || 100,
+                  feeAmount: editingEst.feeAmount ?? 100,
                   receiptBookNo: editingEst.receiptBookNo && editingEst.receiptBookNo !== '-' ? editingEst.receiptBookNo : (editingEst.bookNo && editingEst.bookNo !== '-' ? editingEst.bookNo : '๑'),
                   receiptNo: editingEst.receiptNo || editingEst.docNo || '',
                   receiptDate: editingEst.receiptDate || editingEst.applicationSubmissionDate || editingEst.issueDate || new Date().toISOString().split('T')[0],

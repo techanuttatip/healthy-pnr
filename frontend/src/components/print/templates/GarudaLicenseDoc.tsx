@@ -368,12 +368,12 @@ export const GarudaLicenseDoc: React.FC<GarudaLicenseDocProps> = ({
               <div className={`flex items-end w-full ${spacing.leadingClass}`}>
                 <span className="shrink-0 mr-1.5">เสียค่าธรรมเนียมปีละ</span>
                 <div className="w-24 border-b border-dotted border-black text-center font-bold px-1 relative">
-                  {toThaiDigits(establishment.feeAmount.toLocaleString())}
+                  {toThaiDigits((establishment.feeAmount ?? 0).toLocaleString())}
                 </div>
                 <span className="shrink-0 mx-1.5">บาท</span>
                 <span className="shrink-0 mr-1">(</span>
                 <div className="flex-1 border-b border-dotted border-black text-center font-bold px-2 relative">
-                  {thaiBahtText(establishment.feeAmount)}
+                  {thaiBahtText(establishment.feeAmount ?? 0)}
                 </div>
                 <span className="shrink-0 ml-1">)</span>
               </div>
@@ -591,12 +591,12 @@ export const GarudaLicenseDoc: React.FC<GarudaLicenseDocProps> = ({
               <div className={`flex items-end w-full ${spacing.leadingClass}`}>
                 <span className="shrink-0 mr-1.5">เสียค่าธรรมเนียมปีละ</span>
                 <div className="w-24 border-b border-dotted border-black text-center font-bold px-1 relative">
-                  {toThaiDigits(establishment.feeAmount.toLocaleString())}
+                  {toThaiDigits((establishment.feeAmount ?? 0).toLocaleString())}
                 </div>
                 <span className="shrink-0 mx-1.5">บาท</span>
                 <span className="shrink-0 mr-1">(</span>
                 <div className="flex-1 border-b border-dotted border-black text-center font-bold px-2 relative">
-                  {thaiBahtText(establishment.feeAmount)}
+                  {thaiBahtText(establishment.feeAmount ?? 0)}
                 </div>
                 <span className="shrink-0 ml-1">)</span>
               </div>

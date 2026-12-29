@@ -54,7 +54,7 @@ export const FieldRenewalKitModal: React.FC<FieldRenewalKitModalProps> = ({
     ? 'จัดตั้งสถานที่จำหน่ายหรือสะสมอาหาร (พื้นที่ไม่เกิน ๒๐๐ ตารางเมตร)'
     : 'จัดตั้งสถานที่จำหน่ายหรือสะสมอาหาร (พื้นที่เกิน ๒๐๐ ตารางเมตร)';
 
-  const feeVal = establishment.feeAmount || 100;
+  const feeVal = establishment.feeAmount ?? 100;
   const feeText = thaiBahtText(feeVal);
   const houseNo = establishment.address.split(' ')[0] || '๒๑๔';
 

@@ -414,6 +414,12 @@ class SanitationDataService {
     localStorage.removeItem('PNR_CURRENT_OFFICER');
   }
 
+  private parseFee(val: unknown, fallback: number): number {
+    if (val === null || val === undefined || val === '') return fallback;
+    const num = Number(val);
+    return Number.isFinite(num) && num >= 0 ? num : fallback;
+  }
+
   // แปลงข้อมูลจาก Frontend Establishment เป็น Supabase Row
   private mapToDbRow(est: Establishment): Record<string, any> {
     return {
@@ -438,7 +444,7 @@ class SanitationDataService {
       issue_date: est.issueDate || null,
       expire_date: est.expireDate || null,
       annual_fee_due: est.annualFeeDue || est.expireDate || null,
-      fee_amount: est.feeAmount || 100,
+      fee_amount: this.parseFee(est.feeAmount, 100),
       book_no: est.bookNo || '-',
       doc_no: est.docNo || null,
       food_place_type: est.foodPlaceType || 'selling',
@@ -473,7 +479,7 @@ class SanitationDataService {
         inspectionDate: ya.inspection_date || '',
         paymentDate: ya.payment_date || '',
         receiptNo: ya.receipt_no || '',
-        feeAmount: ya.fee_amount || 100,
+        feeAmount: this.parseFee(ya.fee_amount, 100),
         licenseNo: ya.license_no || '',
         licenseIssueDate: ya.license_issue_date || '',
         licenseExpireDate: ya.license_expire_date || '',
@@ -545,7 +551,7 @@ class SanitationDataService {
           status: hasPassed ? 'complete' : 'pending_field_visit',
           applicationDate: row.issue_date || new Date().toISOString().split('T')[0],
           inspectionDate: effectiveInspectionDate,
-          feeAmount: row.fee_amount || 100,
+          feeAmount: this.parseFee(row.fee_amount, 100),
           notes: row.notes || 'บันทึกผ่านระบบคลาวด์',
           documents: []
         },
@@ -553,7 +559,7 @@ class SanitationDataService {
           year: 2569,
           status: 'pending_payment',
           applicationDate: '',
-          feeAmount: row.fee_amount || 100,
+          feeAmount: this.parseFee(row.fee_amount, 100),
           documents: []
         }
       ];
@@ -583,7 +589,7 @@ class SanitationDataService {
       issueDate: row.issue_date || fallbackEst?.issueDate || '',
       expireDate: row.expire_date || fallbackEst?.expireDate || '',
       annualFeeDue: row.annual_fee_due || fallbackEst?.annualFeeDue || row.expire_date || '',
-      feeAmount: row.fee_amount || fallbackEst?.feeAmount || 100,
+      feeAmount: this.parseFee(row.fee_amount, this.parseFee(fallbackEst?.feeAmount, 100)),
       bookNo: row.book_no || fallbackEst?.bookNo || '-',
       docNo: row.doc_no || fallbackEst?.docNo || '',
       conditions: fallbackEst?.conditions || [
@@ -905,7 +911,7 @@ class SanitationDataService {
               establishment_id: estId,
               year: dossier.year,
               status: dossier.status || 'complete',
-              fee_amount: dossier.feeAmount || est.feeAmount || 100,
+              fee_amount: this.parseFee(dossier.feeAmount, this.parseFee(est.feeAmount, 100)),
               receipt_no: dossier.receiptNo || est.receiptNo || null,
               license_no: dossier.licenseNo || est.docNo || null,
               license_issue_date: dossier.licenseIssueDate || est.issueDate || null,

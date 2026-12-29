@@ -606,7 +606,7 @@ export const App: React.FC = () => {
         areaSqm: data.areaSqm || 50,
         workerCount: data.workerCount || 1,
         annualFeeDue: data.annualFeeDue || 'มกราคม',
-        feeAmount: data.feeAmount || 500,
+        feeAmount: data.feeAmount ?? 500,
         bookNo: data.bookNo || '๐๑',
         docNo: data.docNo || '๐๐๑',
         conditions: data.conditions || [],

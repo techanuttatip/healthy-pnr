@@ -116,7 +116,7 @@ export const FieldRenewalPackDoc: React.FC<FieldRenewalPackDocProps> = ({
           isHazardous ? 'ใบอนุญาตฉบับเดิม (ต้นฉบับ)' : 'หนังสือรับรองฉบับเดิม (ต้นฉบับ)',
           'สำเนาทะเบียนบ้าน 1 ฉบับ',
           'รูปถ่ายสถานประกอบการ ขนาด 3×4 ซม. จำนวน 2 ใบ',
-          `ค่าธรรมเนียม ${establishment.feeAmount?.toLocaleString('th-TH') || '100'} บาท`
+          `ค่าธรรมเนียม ${(establishment.feeAmount ?? 0).toLocaleString('th-TH')} บาท`
         ].map((doc, i) => (
           <div key={i} className="flex items-start gap-2">
             <span className="border border-slate-500 w-3.5 h-3.5 shrink-0 mt-0.5 rounded-xs"></span>

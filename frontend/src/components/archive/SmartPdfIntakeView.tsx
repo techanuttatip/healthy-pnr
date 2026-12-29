@@ -514,7 +514,7 @@ const INTAKE_PRESETS: IntakePreset[] = [
       year: targetYear,
       status: 'pending_payment',
       applicationDate: applicationSubmissionDate,
-      feeAmount: feeAmount || 100,
+      feeAmount: feeAmount ?? 100,
       documents: docs
     };
 

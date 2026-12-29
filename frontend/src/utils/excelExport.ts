@@ -266,7 +266,7 @@ export function exportDossierReportToExcel(
     if (isComplete) completeCount++;
     else incompleteCount++;
 
-    const fee = est.feeAmount || 100;
+    const fee = est.feeAmount ?? 0;
     totalFee += fee;
 
     return [

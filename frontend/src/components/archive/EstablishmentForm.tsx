@@ -147,7 +147,7 @@ export const EstablishmentForm: React.FC<EstablishmentFormProps> = ({
     initialValues?.issueDate ||
     new Date().toISOString().split('T')[0];
 
-  const [feeAmount, setFeeAmount] = useState<number>(initialValues?.feeAmount || 100);
+  const [feeAmount, setFeeAmount] = useState<string>(String(initialValues?.feeAmount ?? 100));
   const [receiptBookNo, setReceiptBookNo] = useState<string>(initialValues?.receiptBookNo || '๑');
   const [receiptNo, setReceiptNo] = useState<string>(initialValues?.receiptNo || '');
   const [receiptDate, setReceiptDate] = useState<string>(
@@ -208,7 +208,7 @@ export const EstablishmentForm: React.FC<EstablishmentFormProps> = ({
       if (initialValues.foodTypeDetail !== undefined) setFoodTypeDetail(initialValues.foodTypeDetail);
       if (initialValues.distributionMethod !== undefined) setDistributionMethod(initialValues.distributionMethod);
       if (initialValues.operatingHours !== undefined) setOperatingHours(initialValues.operatingHours);
-      if (initialValues.feeAmount !== undefined) setFeeAmount(initialValues.feeAmount);
+      if (initialValues.feeAmount !== undefined) setFeeAmount(String(initialValues.feeAmount));
       if (initialValues.receiptBookNo !== undefined) setReceiptBookNo(initialValues.receiptBookNo);
       if (initialValues.receiptNo !== undefined) setReceiptNo(initialValues.receiptNo);
       if (initialValues.receiptDate !== undefined) setReceiptDate(initialValues.receiptDate);
@@ -277,27 +277,27 @@ export const EstablishmentForm: React.FC<EstablishmentFormProps> = ({
     if (t === 'บทส') {
       setCategory('hazardous');
       setCategoryName('กิจการที่เป็นอันตรายต่อสุขภาพ');
-      setFeeAmount(100);
+      setFeeAmount('100');
     } else if (t === 'บทอ') {
       setCategory('food_license');
       setCategoryName('สถานที่จำหน่ายอาหารและสถานที่สะสมอาหาร เกินกว่า ๒๐๐ ตารางเมตร');
-      setFeeAmount(1000);
+      setFeeAmount('1000');
     } else if (t === 'นจ') {
       setCategory('food_notice');
       setCategoryName('สถานที่จำหน่ายอาหารและสถานที่สะสมอาหาร ไม่เกิน ๒๐๐ ตารางเมตร');
-      setFeeAmount(500);
+      setFeeAmount('500');
     } else if (t === 'อส') {
       setCategory('market');
       setCategoryName('ตลาดเอกชนและตลาดชุมชน');
-      setFeeAmount(500);
+      setFeeAmount('500');
     } else if (t === 'นส') {
       setCategory('public_sale');
       setCategoryName('การจำหน่ายสินค้าในที่หรือทางสาธารณะ');
-      setFeeAmount(100);
+      setFeeAmount('100');
     } else if (t === 'ปป') {
       setCategory('waste_sewage');
       setCategoryName('การรับทำการกำจัดสิ่งปฏิกูลหรือมูลฝอย');
-      setFeeAmount(1000);
+      setFeeAmount('1000');
     }
   };
 
@@ -337,7 +337,7 @@ export const EstablishmentForm: React.FC<EstablishmentFormProps> = ({
       foodTypeDetail: foodTypeDetail.trim(),
       distributionMethod: distributionMethod.trim(),
       operatingHours: operatingHours.trim(),
-      feeAmount,
+      feeAmount: feeAmount === '' ? 0 : Math.max(0, Number(feeAmount) || 0),
       receiptBookNo: receiptBookNo.trim() || '๑',
       receiptNo: receiptNo.trim(),
       receiptDate: receiptDate || applicationSubmissionDate || issueDate,
@@ -759,8 +759,19 @@ export const EstablishmentForm: React.FC<EstablishmentFormProps> = ({
             <label className="ui-label">ค่าธรรมเนียม (บาท)</label>
             <input
               type="number"
+              min={0}
+              step="any"
               value={feeAmount}
-              onChange={(e) => setFeeAmount(Number(e.target.value))}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val === '' || Number(val) >= 0) {
+                  setFeeAmount(val);
+                }
+              }}
+              onBlur={() => {
+                if (feeAmount === '') setFeeAmount('0');
+              }}
+              placeholder="0"
               className="ui-input font-mono"
             />
           </div>

@@ -409,7 +409,7 @@ export const FieldInspectorPwa: React.FC<FieldInspectorPwaProps> = ({
         year: targetYear,
         status: isPassed ? 'pending_payment' : 'pending_field_visit',
         inspectionDate: today,
-        feeAmount: selectedEstablishment.feeAmount || 100,
+        feeAmount: selectedEstablishment.feeAmount ?? 100,
         documents: [slipDoc]
       };
       archives.push(newDossier);

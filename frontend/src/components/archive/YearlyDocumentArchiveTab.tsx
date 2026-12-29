@@ -212,13 +212,13 @@ export const YearlyDocumentArchiveTab: React.FC<YearlyDocumentArchiveTabProps> =
   const [paymentReceiptNo, setPaymentReceiptNo] = useState(() => {
     return activeEst?.receiptNo || `RCPT-00602/${String(selectedYear).slice(-2)}`;
   });
-  const [paymentAmount, setPaymentAmount] = useState(() => activeEst?.feeAmount || 100);
+  const [paymentAmount, setPaymentAmount] = useState(() => activeEst?.feeAmount ?? 100);
 
   // Sync payment and dossier year when active establishment changes
   React.useEffect(() => {
     if (activeEst) {
       setPaymentReceiptNo(activeEst.receiptNo || `RCPT-00602/${String(selectedYear).slice(-2)}`);
-      setPaymentAmount(activeEst.feeAmount || 100);
+      setPaymentAmount(activeEst.feeAmount ?? 100);
       if (activeEst.yearlyArchives && activeEst.yearlyArchives.length > 0) {
         const hasCurrent = activeEst.yearlyArchives.some((a) => a.year === selectedYear);
         if (!hasCurrent) {
@@ -249,7 +249,7 @@ export const YearlyDocumentArchiveTab: React.FC<YearlyDocumentArchiveTabProps> =
     year: selectedYear,
     status: 'pending_field_visit',
     documents: [],
-    feeAmount: activeEst?.feeAmount || 100
+    feeAmount: activeEst?.feeAmount ?? 100
   };
 
   // Helper function to match document to the 3 standard slots (with backward compatibility)
@@ -343,7 +343,7 @@ export const YearlyDocumentArchiveTab: React.FC<YearlyDocumentArchiveTabProps> =
     const newDossier: YearDossier = {
       year: nextYear,
       status: 'pending_field_visit',
-      feeAmount: activeEst.feeAmount || 100,
+      feeAmount: activeEst.feeAmount ?? 100,
       notes: `รอบต่ออายุ พ.ศ. ${toThaiDigits(nextYear)} เตรียมชุดลงพื้นที่และแบบตรวจสุขลักษณะ`,
       documents: []
     };
@@ -495,7 +495,7 @@ export const YearlyDocumentArchiveTab: React.FC<YearlyDocumentArchiveTabProps> =
     const updatedDossier: YearDossier = {
       ...(existingYearIndex >= 0
         ? currentArchives[existingYearIndex]
-        : { year: selectedYear, feeAmount: activeEst.feeAmount || 100 }),
+        : { year: selectedYear, feeAmount: activeEst.feeAmount ?? 100 }),
       year: selectedYear,
       status: checkAllFulfilled ? 'complete' : 'in_progress',
       documents: updatedDocs,
@@ -1436,8 +1436,14 @@ export const YearlyDocumentArchiveTab: React.FC<YearlyDocumentArchiveTabProps> =
                 </label>
                 <input
                   type="number"
+                  min={0}
+                  step="any"
                   value={paymentAmount}
-                  onChange={(e) => setPaymentAmount(Number(e.target.value))}
+                  onChange={(e) =>
+                    setPaymentAmount(
+                      e.target.value === '' ? 0 : Math.max(0, Number(e.target.value))
+                    )
+                  }
                   className="w-full px-3 py-2 rounded-lg border border-slate-200 font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
                 />
               </div>
